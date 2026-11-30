@@ -27,3 +27,4 @@ If you are developing a production application, we recommend using TypeScript wi
         Route=/login => Login
         Route=/connections => Connections
         Route=/profile => Profile
+6. Create Login Page
