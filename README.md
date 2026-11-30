@@ -20,3 +20,4 @@ If you are developing a production application, we recommend using TypeScript wi
 2. install tailwind css using npm i -D tailwindcss postcss autoprefixer npx tailwindcss init -p
 3. intsall daisy ui npm i -D daisyui@latest
 4. rafce - react arrow function export component and use < and type something to get suggestions while building blocks
+5. npm i react-router-dom and test routes
