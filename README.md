@@ -21,3 +21,9 @@ If you are developing a production application, we recommend using TypeScript wi
 3. intsall daisy ui npm i -D daisyui@latest
 4. rafce - react arrow function export component and use < and type something to get suggestions while building blocks
 5. npm i react-router-dom and test routes
+    Body
+        NavBar
+        Route=/ => Feed
+        Route=/login => Login
+        Route=/connections => Connections
+        Route=/profile => Profile
