@@ -18,3 +18,4 @@ If you are developing a production application, we recommend using TypeScript wi
 
 1. created vite+react app  using npm create vite@latest devTinder-web -- --template react
 2. install tailwind css using npm i -D tailwindcss postcss autoprefixer npx tailwindcss init -p
+3. intsall daisy ui npm i -D daisyui@latest
