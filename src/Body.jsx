@@ -15,7 +15,7 @@ const Body = () => {
           Only this area changes on navigation; NavBar is not re-mounted.
         */}
         <Outlet></Outlet>
-        <Footer></Footer>
+        {/* <Footer></Footer> */}
     </div>
   )
 }

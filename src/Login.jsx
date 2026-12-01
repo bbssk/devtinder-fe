@@ -2,6 +2,7 @@ import React, { useState } from 'react'
 import axios from 'axios'
 import { useDispatch } from 'react-redux'
 import { addUser } from './utils/userSlice'
+import { useNavigate } from 'react-router-dom'
 
 const Login = () => {
   // useState is a React hook that gives this component its own memory.
@@ -19,6 +20,7 @@ const Login = () => {
 
 
   const dispatch = useDispatch()
+  const navigate= useNavigate()
 
   const handleLogin = async () => {
     try {
@@ -33,7 +35,7 @@ const Login = () => {
       )
       // Save the logged-in user in the Redux store (after the response arrives)
       dispatch(addUser(res.data))
-      console.log(res.data)
+      return navigate("/")
     } catch (error) {
       console.log(error)
     }
