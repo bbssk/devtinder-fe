@@ -1,8 +1,9 @@
 import React, { useState } from 'react'
 import axios from 'axios'
 import { useDispatch } from 'react-redux'
-import { addUser } from './utils/userSlice'
+import { addUser } from '../utils/userSlice'
 import { useNavigate } from 'react-router-dom'
+import { BASE_URL } from "../utils/constants";
 
 const Login = () => {
   // useState is a React hook that gives this component its own memory.
@@ -25,7 +26,7 @@ const Login = () => {
   const handleLogin = async () => {
     try {
       const res = await axios.post(
-        "http://localhost:3000/login",
+        BASE_URL+ "/login",
         { emailId, password },
         // withCredentials: lets the browser accept the auth cookie (JWT) sent by
         // the backend and attach it to future requests. Without it, cross-origin
