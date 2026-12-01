@@ -1,4 +1,5 @@
 import React, { useState } from 'react'
+import axios from 'axios'
 
 const Login = () => {
   // useState is a React hook that gives this component its own memory.
@@ -8,16 +9,34 @@ const Login = () => {
 
   // Holds what the user has typed in the email field.
   // Update it with setEmailId(...), typically from the input's onChange handler.
-  const [emailId, setEmailId] = useState('')
+  const [emailId, setEmailId] = useState('bbsskrishna@gmail.com')
 
   // Holds what the user has typed in the password field.
   // Update it with setPassword(...), typically from the input's onChange handler.
-  const [password, setPassword] = useState('')
+  const [password, setPassword] = useState('Abcd@1234!!!')
+
+  const handleLogin = async () => {
+    try {
+      const res = await axios.post(
+        "http://localhost:3000/login",
+        { emailId, password },
+        // withCredentials: lets the browser accept the auth cookie (JWT) sent by
+        // the backend and attach it to future requests. Without it, cross-origin
+        // requests (5173 -> 3000) ignore cookies and the user stays logged out.
+        // Needs the backend CORS config to have `credentials: true`.
+        { withCredentials: true }
+      )
+      console.log(res.data)
+    } catch (error) {
+      console.log(error)
+    }
+
+  }
   return (
     <div className='flex justify-center my-10'>
       <div className="card card-dash bg-base-300 w-96">
         <div className="card-body">
-          <h2 className="card-title justify-center">Login</h2>
+          <h2 className="card-title">Login</h2>
           <div>
             <fieldset className="fieldset">
               <legend className="fieldset-legend">email</legend>
@@ -45,7 +64,7 @@ const Login = () => {
             </fieldset>
           </div>
           <div className="card-actions justify-center">
-            <button className="btn btn-primary">Login</button>
+            <button className="btn btn-primary" onClick={handleLogin} >Login</button>
           </div>
         </div>
       </div>

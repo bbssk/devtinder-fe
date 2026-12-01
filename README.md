@@ -28,3 +28,4 @@ If you are developing a production application, we recommend using TypeScript wi
         Route=/connections => Connections
         Route=/profile => Profile
 6. Create Login Page
+7. Install axios, install cors in backend==>> add middleware to with configuration: origin, credentials:true
