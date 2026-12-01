@@ -1,5 +1,7 @@
 import React, { useState } from 'react'
 import axios from 'axios'
+import { useDispatch } from 'react-redux'
+import { addUser } from './utils/userSlice'
 
 const Login = () => {
   // useState is a React hook that gives this component its own memory.
@@ -15,6 +17,9 @@ const Login = () => {
   // Update it with setPassword(...), typically from the input's onChange handler.
   const [password, setPassword] = useState('Abcd@1234!!!')
 
+
+  const dispatch = useDispatch()
+
   const handleLogin = async () => {
     try {
       const res = await axios.post(
@@ -26,6 +31,8 @@ const Login = () => {
         // Needs the backend CORS config to have `credentials: true`.
         { withCredentials: true }
       )
+      // Save the logged-in user in the Redux store (after the response arrives)
+      dispatch(addUser(res.data))
       console.log(res.data)
     } catch (error) {
       console.log(error)
