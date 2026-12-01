@@ -30,4 +30,4 @@ If you are developing a production application, we recommend using TypeScript wi
 6. Create Login Page
 7. Install axios, install cors in backend==>> add middleware to with configuration: origin, credentials:true
 8. whenever you make api call pass withCredentials: true
-9. install redux toolkit using npm i @reduxjs/toolkit react-redux
+9. install redux toolkit using npm i @reduxjs/toolkit react-redux =>configureStore => Provider =>createSlice =>add reducer to store

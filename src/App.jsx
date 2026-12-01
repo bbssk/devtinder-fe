@@ -13,7 +13,7 @@ function App() {
       {/* <h1>Hello World</h1> */}
       {/* use css from tailwind */}
       {/* <h1 className="text-3xl font-bold underline">Hello World</h1> */}
-      <Provider store="{appStore}">
+      <Provider store={appStore}>
         <BrowserRouter basename="/">
           <Routes>
             <Route path="/" element={<Body></Body>}>
