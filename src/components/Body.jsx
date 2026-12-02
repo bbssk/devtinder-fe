@@ -2,20 +2,41 @@ import React from 'react'
 import NavBar from './NavBar'
 import { Outlet } from 'react-router-dom'
 import Footer from './Footer'
+import {BASE_URL} from "../utils/constants"
+import { useDispatch } from 'react-redux'
+import { addUser } from "../utils/userSlice";
+import { useEffect } from "react";
 
 const Body = () => {
+  const dispatch = useDispatch()
+  const fetchUser = async () => {
+    try {
+      const user = await axios.get(BASE_URL + "/profile/view", {
+        withCredentials: true
+      });
+      dispatch(addUser())
+
+    } catch (error) {
+      console.error(err);
+    }
+
+  };
+  useEffect(() => {
+    fetchUser;
+  }, []);
+
   return (
     <div>
-        <NavBar></NavBar>
-        {/*
+      <NavBar></NavBar>
+      {/*
           Outlet is a placeholder from react-router-dom.
           Body is a layout route: NavBar stays fixed on every page, while
           Outlet renders whichever child route matches the current URL
           (e.g. /login, /feed, /profile) as defined in the router config.
           Only this area changes on navigation; NavBar is not re-mounted.
         */}
-        <Outlet></Outlet>
-        {/* <Footer></Footer> */}
+      <Outlet></Outlet>
+      {/* <Footer></Footer> */}
     </div>
   )
 }
