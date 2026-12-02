@@ -2,7 +2,7 @@ import React from 'react'
 import NavBar from './NavBar'
 import { useNavigate, Outlet } from 'react-router-dom'
 import Footer from './Footer'
-import {BASE_URL} from "../utils/constants"
+import { BASE_URL } from "../utils/constants"
 import { useDispatch } from 'react-redux'
 import { addUser } from "../utils/userSlice";
 import { useEffect } from "react";
@@ -10,7 +10,8 @@ import axios from "axios";
 
 const Body = () => {
   const dispatch = useDispatch();
-  const navigate= useNavigate()
+  const navigate = useNavigate();
+  const userData = userSelector((store) => store.user)
   const fetchUser = async () => {
     try {
       const res = await axios.get(BASE_URL + "/profile/view", {
@@ -20,14 +21,17 @@ const Body = () => {
       dispatch(addUser(res.data))
 
     } catch (error) {
+      if (error.status == 401) {
+        navigate("/login")
+      }
       console.error(error);
-      navigate("/login")
+
     }
 
   };
   useEffect(() => {
-    // must be CALLED with () - without it the function is never executed
-    fetchUser();
+    if (!userData)
+      fetchUser();
   }, []);
 
   return (
