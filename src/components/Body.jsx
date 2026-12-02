@@ -1,28 +1,33 @@
 import React from 'react'
 import NavBar from './NavBar'
-import { Outlet } from 'react-router-dom'
+import { useNavigate, Outlet } from 'react-router-dom'
 import Footer from './Footer'
 import {BASE_URL} from "../utils/constants"
 import { useDispatch } from 'react-redux'
 import { addUser } from "../utils/userSlice";
 import { useEffect } from "react";
+import axios from "axios";
 
 const Body = () => {
-  const dispatch = useDispatch()
+  const dispatch = useDispatch();
+  const navigate= useNavigate()
   const fetchUser = async () => {
     try {
-      const user = await axios.get(BASE_URL + "/profile/view", {
+      const res = await axios.get(BASE_URL + "/profile/view", {
         withCredentials: true
       });
-      dispatch(addUser())
+      // store the logged-in user in Redux
+      dispatch(addUser(res.data))
 
     } catch (error) {
-      console.error(err);
+      console.error(error);
+      navigate("/login")
     }
 
   };
   useEffect(() => {
-    fetchUser;
+    // must be CALLED with () - without it the function is never executed
+    fetchUser();
   }, []);
 
   return (
