@@ -5,7 +5,6 @@ import { Link } from 'react-router-dom';
 const NavBar = () => {
 
   const user = useSelector(store => store.user);
-  console.log("user")
   return (
     <div className="navbar bg-base-100 shadow-sm">
       <div className="flex-1">
