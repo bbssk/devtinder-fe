@@ -19,6 +19,8 @@ const Login = () => {
   // Update it with setPassword(...), typically from the input's onChange handler.
   const [password, setPassword] = useState('Abcd@1234!!!')
 
+  //state message for error
+  const [error, setError]=useState("")
 
   const dispatch = useDispatch()
   const navigate= useNavigate()
@@ -38,6 +40,7 @@ const Login = () => {
       dispatch(addUser(res.data))
       return navigate("/")
     } catch (error) {
+      setError(error?.response?.data || "something went wrong")
       console.log(error)
     }
 
@@ -73,6 +76,7 @@ const Login = () => {
 
             </fieldset>
           </div>
+          <p className='text-red-500'>{error}</p>
           <div className="card-actions justify-center">
             <button className="btn btn-primary" onClick={handleLogin} >Login</button>
           </div>
