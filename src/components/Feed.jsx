@@ -23,11 +23,15 @@ const Feed = () => {
         }
 
     }
-    useEffect(()=>{
+    useEffect(() => {
         getFeed()
     }, [])
     //return  <div>Feed</div>
-    return (<div> <UserCard></UserCard> </div>);
+    return (
+        <div >
+            <UserCard />
+        </div>
+    );
 };
 
 
