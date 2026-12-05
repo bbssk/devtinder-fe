@@ -28,9 +28,10 @@ const Feed = () => {
     }, [])
     //return  <div>Feed</div>
     return (
-        <div >
-            <UserCard />
-        </div>
+        feed && (<div >
+            <UserCard user={feed[0]} />
+        </div>)
+
     );
 };
 
