@@ -36,7 +36,7 @@ const NavBar = () => {
                 <div className="w-10 rounded-full">
                   <img
                     alt="user"
-                    src="{user.photoUrl}" />
+                    src={user.photoUrl} />
                 </div>
               </div>
               <ul
