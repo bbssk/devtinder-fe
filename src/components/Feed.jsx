@@ -4,6 +4,7 @@ import { BASE_URL } from "../utils/constants";
 import { addFeed } from "../utils/feedSlice";
 import { useEffect } from "react";
 import axios from "axios";
+import UserCard from "./UserCard";
 const Feed = () => {
 
 
@@ -26,6 +27,7 @@ const Feed = () => {
         getFeed()
     }, [])
     //return  <div>Feed</div>
+    return (<div> <UserCard></UserCard> </div>);
 };
 
 
