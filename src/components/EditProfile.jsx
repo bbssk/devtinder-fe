@@ -3,6 +3,7 @@ import axios from 'axios'
 import { useDispatch } from 'react-redux'
 import { BASE_URL } from '../utils/constants'
 import { addUser } from '../utils/userSlice'
+import UserCard from './UserCard'
 
 // Form to edit the logged-in user's profile.
 // Receives the current user (from the Redux store) as a prop and pre-fills the fields.
@@ -37,7 +38,8 @@ const EditProfile = ({ user }) => {
   }
 
   return (
-    <div className="flex justify-center my-10">
+    // form and live preview side by side (wraps on small screens)
+    <div className="flex justify-center my-10 gap-10 flex-wrap">
       <div className="card card-dash bg-base-300 w-96">
         <div className="card-body">
           <h2 className="card-title justify-center">Edit Profile</h2>
@@ -88,6 +90,11 @@ const EditProfile = ({ user }) => {
           </div>
         </div>
       </div>
+
+      {/* Live preview: the same UserCard used in the feed, fed with the values
+          currently typed in the form (state), so it updates on every keystroke.
+          Nothing is saved until "Save Profile" is clicked. */}
+      <UserCard user={{ firstName, lastName, photoUrl, age, gender, about }} />
     </div>
   )
 }
