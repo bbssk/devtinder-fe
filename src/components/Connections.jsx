@@ -31,6 +31,9 @@ const Connections = () => {
         <div className='flex justify-center my-10'>
 
         <h1>Connections</h1>
+        {connections.map((connection)=>{
+            <div>{connection.firstName}</div>
+        })}
 
         </div>
     )
