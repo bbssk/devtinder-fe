@@ -4,9 +4,9 @@ import axios from 'axios'
 
 const Connections = () => {
 
-    const fetchConnections=async()=>{
+    const fetchConnections = async () => {
         try {
-            const res= await axios.get(BASE_URL+"/user/connections",{
+            const res = await axios.get(BASE_URL + "/user/connections", {
                 withCredentials: true
             })
             console.log(res.data.data)
@@ -15,16 +15,16 @@ const Connections = () => {
         }
     }
 
-    useEffect(()=>{
+    useEffect(() => {
         fetchConnections()
-    },[])
-  return (
-    <div>
+    }, [])
+    return (
+        <div>
 
 
 
-    </div>
-  )
+        </div>
+    )
 }
 
 export default Connections
