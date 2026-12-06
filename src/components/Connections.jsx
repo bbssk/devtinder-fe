@@ -26,15 +26,33 @@ const Connections = () => {
     }, [])
 
     if(!connections) return;
-    if(connections.length==0) return <h1>NO connectiosns found</h1>
+    if(connections.length==0) return <h1 className='text-center my-10'>No connections found</h1>
     return (
-        <div className='flex justify-center my-10'>
+        <div className='flex flex-col items-center my-10'>
+            <h1 className='text-2xl font-bold mb-4'>Connections</h1>
 
-        <h1>Connections</h1>
-        {connections.map((connection)=>{
-            <div>{connection.firstName}</div>
-        })}
-
+            {/* Simple list: round photo on the left, details on the right */}
+            <div className='w-full max-w-md flex flex-col gap-3'>
+                {/* ( ) after => returns the JSX; key must be unique per item */}
+                {connections.map((connection) => (
+                    <div
+                        key={connection._id}
+                        className='flex items-center gap-4 p-4 rounded-box bg-base-300'
+                    >
+                        <div className='avatar'>
+                            <div className='w-14 rounded-full'>
+                                <img src={connection.photoUrl} alt={connection.firstName} />
+                            </div>
+                        </div>
+                        <div>
+                            <h2 className='font-bold'>{connection.firstName} {connection.lastName}</h2>
+                            {/* age/gender are optional in the schema, only show when both exist */}
+                            {connection.age && connection.gender && (
+                                <p className='text-sm opacity-70'>{connection.age + ', ' + connection.gender}</p>
+                            )}                        </div>
+                    </div>
+                ))}
+            </div>
         </div>
     )
 }

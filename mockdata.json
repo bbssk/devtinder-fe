@@ -1,0 +1,102 @@
+{
+  "user": {
+    "_id": "665f1a0000000000000000a1",
+    "firstName": "Alex",
+    "lastName": "Morgan",
+    "photoUrl": "https://i.pravatar.cc/300?img=12",
+    "age": 29,
+    "gender": "male",
+    "about": "Full-stack developer who loves React, Node and a good cup of coffee.",
+    "skills": ["React", "Node.js", "MongoDB"]
+  },
+  "feed": [
+    {
+      "_id": "665f1a0000000000000000b1",
+      "firstName": "Priya",
+      "lastName": "Sharma",
+      "photoUrl": "https://i.pravatar.cc/300?img=47",
+      "age": 27,
+      "gender": "female",
+      "about": "Backend engineer into distributed systems and open source.",
+      "skills": ["Go", "Kafka", "PostgreSQL"]
+    },
+    {
+      "_id": "665f1a0000000000000000b2",
+      "firstName": "Liam",
+      "lastName": "Walker",
+      "photoUrl": "https://i.pravatar.cc/300?img=33",
+      "age": 31,
+      "gender": "male",
+      "about": "DevOps tinkerer. Kubernetes in the day, retro games at night.",
+      "skills": ["Kubernetes", "Terraform", "AWS"]
+    },
+    {
+      "_id": "665f1a0000000000000000b3",
+      "firstName": "Sofia",
+      "lastName": "Rossi",
+      "photoUrl": "https://i.pravatar.cc/300?img=45",
+      "age": 25,
+      "gender": "female",
+      "about": "Frontend developer obsessed with accessibility and design systems.",
+      "skills": ["TypeScript", "Tailwind", "Figma"]
+    },
+    {
+      "_id": "665f1a0000000000000000b4",
+      "firstName": "Jordan",
+      "lastName": "Lee",
+      "photoUrl": "https://i.pravatar.cc/300?img=15",
+      "age": 28,
+      "gender": "others",
+      "about": "Mobile dev building cross-platform apps with Flutter.",
+      "skills": ["Flutter", "Dart", "Firebase"]
+    }
+  ],
+  "connections": [
+    {
+      "_id": "665f1a0000000000000000c1",
+      "firstName": "Mei",
+      "lastName": "Tanaka",
+      "photoUrl": "https://i.pravatar.cc/300?img=5",
+      "age": 26,
+      "gender": "female",
+      "about": "Data engineer who enjoys turning messy data into clean pipelines.",
+      "skills": ["Python", "Spark", "Airflow"]
+    },
+    {
+      "_id": "665f1a0000000000000000c2",
+      "firstName": "Carlos",
+      "lastName": "Mendez",
+      "photoUrl": "https://i.pravatar.cc/300?img=52",
+      "age": 33,
+      "gender": "male",
+      "about": "Tech lead, mentor and weekend cyclist.",
+      "skills": ["Java", "Spring Boot", "Docker"]
+    },
+    {
+      "_id": "665f1a0000000000000000c3",
+      "firstName": "Amara",
+      "lastName": "Okafor",
+      "photoUrl": "https://i.pravatar.cc/300?img=44",
+      "age": 24,
+      "gender": "female",
+      "about": "Junior developer learning in public and shipping side projects.",
+      "skills": ["JavaScript", "Express", "CSS"]
+    }
+  ],
+  "requests": [
+    {
+      "_id": "665f1a0000000000000000d1",
+      "fromUserId": {
+        "_id": "665f1a0000000000000000e1",
+        "firstName": "Noah",
+        "lastName": "Bennett",
+        "photoUrl": "https://i.pravatar.cc/300?img=60",
+        "age": 30,
+        "gender": "male",
+        "about": "Security-minded engineer. Always up for a CTF.",
+        "skills": ["Rust", "Linux", "Networking"]
+      },
+      "status": "interested"
+    }
+  ]
+}
