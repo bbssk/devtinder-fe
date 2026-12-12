@@ -6,6 +6,7 @@ import { Profile } from "./components/Profile"
 import { Provider } from "react-redux"
 import appStore from "./utils/appStore"
 import Connections from "./components/Connections"
+import Requests from "./components/Requests"
 
 
 function App() {
@@ -23,7 +24,7 @@ function App() {
               <Route path="/login" element={<Login />}></Route>
               <Route path="/profile" element={<Profile />}></Route>
               <Route path="/connections" element={<Connections />}></Route>
-              <Route path="/requestsreceived" element={<Profile />}></Route>
+              <Route path="/requestsreceived" element={<Requests />}></Route>
             </Route>
           </Routes>
         </BrowserRouter>
