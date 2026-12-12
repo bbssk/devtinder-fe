@@ -10,7 +10,7 @@ const appStore = configureStore({
         user: userReducer,
         feed: feedRedcuer,
         connections: connectionReducer,
-        reqeusts: requesReducer
+        requests: requesReducer
     }
 })
 
