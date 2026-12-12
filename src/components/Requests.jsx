@@ -1,7 +1,7 @@
 import React, { useEffect } from 'react'
 import { BASE_URL } from '../utils/constants'
 import { useDispatch, useSelector } from 'react-redux'
-import { addRequests } from '../utils/requestSlice';
+import { addRequests, removeRequest } from '../utils/requestSlice';
 import axios from 'axios';
 
 const Requests = () => {
@@ -14,6 +14,7 @@ const Requests = () => {
             const resp = await axios.post(BASE_URL + "/request/review/" + status + "/" + _id, {},{
                 withCredentials: true
             })
+            dispatch(removeRequest(_id))
         } catch (error) {
 
         }
