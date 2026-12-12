@@ -54,13 +54,14 @@ const Login = () => {
   const handleSignUp = async () => {
     try {
       // create the user; the backend only returns a text message (no cookie, no user)
-      await axios.post(
+      const resp=await axios.post(
         BASE_URL + "/signup",
         { firstName, lastName, emailId, password },
         { withCredentials: true }
       )
       // then log in with the same credentials so the user lands on the feed
-      await handleLogin()
+      dispatch(addUser(resp.data));
+      return navigate("/profile")
     } catch (error) {
       setError(error?.response?.data || "something went wrong")
       console.log(error)
