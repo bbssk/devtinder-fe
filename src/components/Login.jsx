@@ -70,7 +70,7 @@ const Login = () => {
     <div className='flex justify-center my-10'>
       <div className="card card-dash bg-base-300 w-96">
         <div className="card-body">
-          <h2 className="card-title">{isLoginForm ?"LogIn": "SignUp"}</h2>
+          <h2 className="card-title justify-center">{isLoginForm ?"LogIn": "SignUp"}</h2>
           <div>
             {/* first name and last name are only shown on the sign up form */}
             {!isLoginForm && (
