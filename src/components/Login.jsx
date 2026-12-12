@@ -50,6 +50,22 @@ const Login = () => {
     }
 
   }
+
+  const handleSignUp = async () => {
+    try {
+      // create the user; the backend only returns a text message (no cookie, no user)
+      await axios.post(
+        BASE_URL + "/signup",
+        { firstName, lastName, emailId, password },
+        { withCredentials: true }
+      )
+      // then log in with the same credentials so the user lands on the feed
+      await handleLogin()
+    } catch (error) {
+      setError(error?.response?.data || "something went wrong")
+      console.log(error)
+    }
+  }
   return (
     <div className='flex justify-center my-10'>
       <div className="card card-dash bg-base-300 w-96">
@@ -108,8 +124,18 @@ const Login = () => {
           </div>
           <p className='text-red-500'>{error}</p>
           <div className="card-actions justify-center">
-            <button className="btn btn-primary" onClick={handleLogin} >{isLoginForm ? "Login" : "Sign Up"}</button>
+            <button className="btn btn-primary" onClick={isLoginForm ? handleLogin : handleSignUp} >{isLoginForm ? "Login" : "Sign Up"}</button>
           </div>
+          {/* click to switch between the login and sign up forms */}
+          <p
+            className='text-center cursor-pointer'
+            onClick={() => {
+              setIsLoginForm(!isLoginForm)
+              setError("")
+            }}
+          >
+            {isLoginForm ? "New user? Sign Up here" : "Existing user? Login here"}
+          </p>
         </div>
       </div>
     </div>
