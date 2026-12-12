@@ -27,6 +27,8 @@ const Feed = () => {
         getFeed()
     }, [])
     //return  <div>Feed</div>
+    if (!feed) return;
+    if (feed.length <= 0) return <h1 className="text-center my-10">No new users found</h1>
     return (
         feed && (<div >
             <UserCard user={feed[0]} />
