@@ -11,13 +11,17 @@ const Login = () => {
   // value AND re-renders the component so the UI shows the new value.
   // The argument is the initial value; here it is empty (undefined).
 
+  // Hold what the user has typed in the first name and last name fields.
+  const [firstName, setFirstName] = useState('')
+  const [lastName, setLastName] = useState('')
+
   // Holds what the user has typed in the email field.
   // Update it with setEmailId(...), typically from the input's onChange handler.
-  const [emailId, setEmailId] = useState('bbsskrishna@gmail.com')
+  const [emailId, setEmailId] = useState('')
 
   // Holds what the user has typed in the password field.
   // Update it with setPassword(...), typically from the input's onChange handler.
-  const [password, setPassword] = useState('Abcd@1234!!!')
+  const [password, setPassword] = useState('')
 
   //state message for error
   const [error, setError]=useState("")
@@ -51,6 +55,26 @@ const Login = () => {
         <div className="card-body">
           <h2 className="card-title">Login</h2>
           <div>
+            <fieldset className="fieldset">
+              <legend className="fieldset-legend">first name</legend>
+              <input
+                type="text"
+                className="input"
+                placeholder="enter first name"
+                value={firstName}
+                onChange={(e) => setFirstName(e.target.value)}
+              />
+            </fieldset>
+            <fieldset className="fieldset">
+              <legend className="fieldset-legend">last name</legend>
+              <input
+                type="text"
+                className="input"
+                placeholder="enter last name"
+                value={lastName}
+                onChange={(e) => setLastName(e.target.value)}
+              />
+            </fieldset>
             <fieldset className="fieldset">
               <legend className="fieldset-legend">email</legend>
               {/* Controlled input: shows emailId and updates it on every keystroke */}
