@@ -14,6 +14,7 @@ const Login = () => {
   // Hold what the user has typed in the first name and last name fields.
   const [firstName, setFirstName] = useState('')
   const [lastName, setLastName] = useState('')
+  const [isLoginForm, setIsLoginForm]= useState(true)
 
   // Holds what the user has typed in the email field.
   // Update it with setEmailId(...), typically from the input's onChange handler.
@@ -53,28 +54,33 @@ const Login = () => {
     <div className='flex justify-center my-10'>
       <div className="card card-dash bg-base-300 w-96">
         <div className="card-body">
-          <h2 className="card-title">Login</h2>
+          <h2 className="card-title">{isLoginForm ?"LogIn": "SignUp"}</h2>
           <div>
-            <fieldset className="fieldset">
-              <legend className="fieldset-legend">first name</legend>
-              <input
-                type="text"
-                className="input"
-                placeholder="enter first name"
-                value={firstName}
-                onChange={(e) => setFirstName(e.target.value)}
-              />
-            </fieldset>
-            <fieldset className="fieldset">
-              <legend className="fieldset-legend">last name</legend>
-              <input
-                type="text"
-                className="input"
-                placeholder="enter last name"
-                value={lastName}
-                onChange={(e) => setLastName(e.target.value)}
-              />
-            </fieldset>
+            {/* first name and last name are only shown on the sign up form */}
+            {!isLoginForm && (
+              <>
+                <fieldset className="fieldset">
+                  <legend className="fieldset-legend">first name</legend>
+                  <input
+                    type="text"
+                    className="input"
+                    placeholder="enter first name"
+                    value={firstName}
+                    onChange={(e) => setFirstName(e.target.value)}
+                  />
+                </fieldset>
+                <fieldset className="fieldset">
+                  <legend className="fieldset-legend">last name</legend>
+                  <input
+                    type="text"
+                    className="input"
+                    placeholder="enter last name"
+                    value={lastName}
+                    onChange={(e) => setLastName(e.target.value)}
+                  />
+                </fieldset>
+              </>
+            )}
             <fieldset className="fieldset">
               <legend className="fieldset-legend">email</legend>
               {/* Controlled input: shows emailId and updates it on every keystroke */}
