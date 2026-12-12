@@ -9,9 +9,19 @@ const Requests = () => {
     const dispatch = useDispatch();
     const requests = useSelector((store) => store.requests)
 
-    const fetchRequests= async()=>{
+    const reviewRequest = async (status, _id) => {
         try {
-            const resp= await axios.get(BASE_URL+"/user/requests/received",{
+            const resp = await axios.post(BASE_URL + "/request/review/" + status + "/" + _id, {},{
+                withCredentials: true
+            })
+        } catch (error) {
+
+        }
+    }
+
+    const fetchRequests = async () => {
+        try {
+            const resp = await axios.get(BASE_URL + "/user/requests/received", {
                 withCredentials: true
             })
             dispatch(addRequests(resp.data.data))
@@ -20,7 +30,7 @@ const Requests = () => {
         }
     }
 
-    useEffect(()=>{
+    useEffect(() => {
         fetchRequests();
     }, [])
 
@@ -56,8 +66,8 @@ const Requests = () => {
                             </div>
                             {/* DaisyUI buttons (not wired to the backend yet) */}
                             <div className='flex gap-2'>
-                                <button className='btn btn-primary btn-sm'>Accept</button>
-                                <button className='btn btn-secondary btn-sm'>Reject</button>
+                                <button className='btn btn-primary btn-sm' onClick={()=>reviewRequest("accepted", request._id)}>Accept</button>
+                                <button className='btn btn-secondary btn-sm' onClick={()=>reviewRequest("rejected", request._id)}>Reject</button>
                             </div>
                         </div>
                     )
