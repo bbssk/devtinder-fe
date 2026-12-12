@@ -60,7 +60,7 @@ const Login = () => {
         { withCredentials: true }
       )
       // then log in with the same credentials so the user lands on the feed
-      dispatch(addUser(resp.data));
+      dispatch(addUser(resp.data.data));
       return navigate("/profile")
     } catch (error) {
       setError(error?.response?.data || "something went wrong")
