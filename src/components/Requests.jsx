@@ -46,12 +46,18 @@ const Requests = () => {
                                     <img src={photoUrl} alt={firstName} />
                                 </div>
                             </div>
-                            <div>
+                            {/* flex-1 lets the text take the free space, pushing the buttons to the right */}
+                            <div className='flex-1'>
                                 <h2 className='font-bold'>{firstName} {lastName}</h2>
                                 {/* age/gender are optional in the schema, only show when both exist */}
                                 {age && gender && (
                                     <p className='text-sm opacity-70'>{age + ', ' + gender}</p>
                                 )}
+                            </div>
+                            {/* DaisyUI buttons (not wired to the backend yet) */}
+                            <div className='flex gap-2'>
+                                <button className='btn btn-primary btn-sm'>Accept</button>
+                                <button className='btn btn-secondary btn-sm'>Reject</button>
                             </div>
                         </div>
                     )
