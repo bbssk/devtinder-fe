@@ -108,7 +108,7 @@ const Login = () => {
           </div>
           <p className='text-red-500'>{error}</p>
           <div className="card-actions justify-center">
-            <button className="btn btn-primary" onClick={handleLogin} >Login</button>
+            <button className="btn btn-primary" onClick={handleLogin} >{isLoginForm ? "Login" : "Sign Up"}</button>
           </div>
         </div>
       </div>
