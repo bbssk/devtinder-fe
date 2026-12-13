@@ -32,3 +32,12 @@ If you are developing a production application, we recommend using TypeScript wi
 8. whenever you make api call pass withCredentials: true
 9. install redux toolkit using npm i @reduxjs/toolkit react-redux =>configureStore => Provider =>createSlice =>add reducer to store
 10 jsconfig.json added and typescrit restart extension done for proper suggestions
+
+
+# Deployment
+- singup on aws
+- launch instance
+- create key value pair
+- modify permsissions using chmod 400 <secret>.pem
+- connect using ssh -i "devTinder-secret.pem" ubuntu@ec2-16-176-145-197.ap-southeast-2.compute.amazonaws.com
+- Install node version
