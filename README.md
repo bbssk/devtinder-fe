@@ -41,3 +41,4 @@ If you are developing a production application, we recommend using TypeScript wi
 - modify permsissions using chmod 400 <secret>.pem
 - connect using ssh -i "devTinder-secret.pem" ubuntu@ec2-16-176-145-197.ap-southeast-2.compute.amazonaws.com
 - Install node version
+- git clone apps
