@@ -47,6 +47,6 @@ If you are developing a production application, we recommend using TypeScript wi
 - do sudo apt install nginx
 - do sudo systemctl start nginx and sudo systemctl enable nginx
 - copy code from dist(build files) to /var/www/html using scp -r dist/* /var/www/html if permission denies add sudo at start (-r means recursively)
-- enable port 80 of your instance
+- enable port 80 of your instance and test with http from public IP addrress
 
 
