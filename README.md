@@ -42,3 +42,10 @@ If you are developing a production application, we recommend using TypeScript wi
 - connect using ssh -i "devTinder-secret.pem" ubuntu@ec2-16-176-145-197.ap-southeast-2.compute.amazonaws.com
 - Install node version
 - git clone apps
+- cd <FrontendAPP> and do npm i and npm run build
+- do sudo apt update to update dependencies
+- do sudo apt install nginx
+- do sudo systemctl start nginx and sudo systemctl enable nginx
+- copy code from dist(build files) to /var/www/html using scp -r dist/* /var/www/html if permission denies add sudo at start (-r means recursively)
+
+
