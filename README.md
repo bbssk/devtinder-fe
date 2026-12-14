@@ -69,6 +69,7 @@ If you are developing a production application, we recommend using TypeScript wi
 - change the nmseservers on godaddy and point to cloudflare
 - wait for sometime till your namesetvers are updated 
 - DNS record: type A bbssk.in to -->> IP
+-- enable felxible option in SSL certifiacte to work with https
 
 
 
