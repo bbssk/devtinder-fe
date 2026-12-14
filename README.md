@@ -56,6 +56,7 @@ If you are developing a production application, we recommend using TypeScript wi
 - start process by running -->>> pm2 start npm -- start
 - pm2 logs, pm2 flush npm where npm is name of application got from pm2 logs
 - npm is worst naming convention update by pm2 stop npm and pm2 delete npm   and  pm2 start npm --name "devtinder-backend" -- start
+- path to nginix confif suod nano /etc/nginx/sites-available/default
 - extra configs for host ![alt text](image-1.png)
 
 
