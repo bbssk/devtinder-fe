@@ -49,4 +49,13 @@ If you are developing a production application, we recommend using TypeScript wi
 - copy code from dist(build files) to /var/www/html using scp -r dist/* /var/www/html if permission denies add sudo at start (-r means recursively)
 - enable port 80 of your instance and test with http from public IP addrress
 
+# Backend
+- changed password
+-allowed ec2 instance public IP on mongodb server
+- install pm2 package globally inside that ssh for 24/7 to run the application
+- start process by running -->>> pm2 start npm -- start
+- pm2 logs, pm2 flush npm where npm is name of application got from pm2 logs
+- npm is worst naming convention update by pm2 stop npm and pm2 delete npm   and  pm2 start npm --name "devtinder-backend" -- start
+
+
 
