@@ -62,4 +62,13 @@ If you are developing a production application, we recommend using TypeScript wi
 - modify baseurl in frontend to /api
 
 
+# custom domain  name
+
+- purchase domain name from godaddy
+- sgnup on cloud fklare & add a new domain name
+- change the nmseservers on godaddy and point to cloudflare
+- wait for sometime till your namesetvers are updated 
+- DNS record: type A bbssk.in to -->> IP
+
+
 
