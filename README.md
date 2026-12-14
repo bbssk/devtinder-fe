@@ -58,6 +58,8 @@ If you are developing a production application, we recommend using TypeScript wi
 - npm is worst naming convention update by pm2 stop npm and pm2 delete npm   and  pm2 start npm --name "devtinder-backend" -- start
 - path to nginix confif suod nano /etc/nginx/sites-available/default
 - extra configs for host ![alt text](image-1.png)
+- after tis do restart ngingx using sudo systemctl restart nginx and test http://16.176.145.197/api/feed
+- modify baseurl in frontend to /api
 
 
 
