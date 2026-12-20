@@ -1,0 +1,48 @@
+import React from 'react'
+
+const Premium = () => {
+  return (
+    <div className='flex flex-col items-center my-10'>
+      <h1 className='text-3xl font-bold mb-8'>Premium Memberships</h1>
+
+      {/* two membership blocks side by side (stack on small screens) */}
+      <div className='flex flex-wrap justify-center gap-8'>
+
+        {/* Silver membership */}
+        <div className='card bg-base-300 w-80 shadow-sm'>
+          <div className='card-body'>
+            <h2 className='card-title justify-center text-2xl'>Silver Membership</h2>
+            <ul className='list-disc list-inside my-4 space-y-2'>
+              <li>Chat with other people</li>
+              <li>100 connection requests per day</li>
+              <li>Blue tick on your profile</li>
+              <li>Valid for 3 months</li>
+            </ul>
+            <div className='card-actions justify-center'>
+              <button className='btn btn-secondary'>Buy Silver</button>
+            </div>
+          </div>
+        </div>
+
+        {/* Gold membership */}
+        <div className='card bg-base-300 w-80 shadow-sm'>
+          <div className='card-body'>
+            <h2 className='card-title justify-center text-2xl'>Gold Membership</h2>
+            <ul className='list-disc list-inside my-4 space-y-2'>
+              <li>Chat with other people</li>
+              <li>Unlimited connection requests per day</li>
+              <li>Blue tick on your profile</li>
+              <li>Valid for 6 months</li>
+            </ul>
+            <div className='card-actions justify-center'>
+              <button className='btn btn-primary'>Buy Gold</button>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  )
+}
+
+export default Premium
