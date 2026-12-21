@@ -1,6 +1,16 @@
 import React from 'react'
+import { BASE_URL } from '../utils/constants'
 
 const Premium = () => {
+  const handleBuyClick = async (type) => {
+    const order = await axios.post(BASE_URL + "/payment/create", {
+      membershipType: type,
+    },
+      { withCredentials: true })
+  }
+
+  //it should opn razorpay dialog box
+
   return (
     <div className='flex flex-col items-center my-10'>
       <h1 className='text-3xl font-bold mb-8'>Premium Memberships</h1>
@@ -19,7 +29,7 @@ const Premium = () => {
               <li>Valid for 3 months</li>
             </ul>
             <div className='card-actions justify-center'>
-              <button className='btn btn-secondary'>Buy Silver</button>
+              <button onClick={() => handleBuyClick("silver")} className='btn btn-secondary'>Buy Silver</button>
             </div>
           </div>
         </div>
@@ -35,7 +45,7 @@ const Premium = () => {
               <li>Valid for 6 months</li>
             </ul>
             <div className='card-actions justify-center'>
-              <button className='btn btn-primary'>Buy Gold</button>
+              <button onClick={() => handleBuyClick("gold")} className='btn btn-primary'>Buy Gold</button>
             </div>
           </div>
         </div>
