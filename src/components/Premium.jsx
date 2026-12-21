@@ -54,9 +54,9 @@ const Premium = () => {
               <li>Blue tick on your profile</li>
               <li>Valid for 3 months</li>
             </ul>
-            <div className='card-actions justify-center'>
+            {/* <div className='card-actions justify-center'>
               <button onClick={() => handleBuyClick("silver")} className='btn btn-secondary'>Buy Silver</button>
-            </div>
+            </div> */}
           </div>
         </div>
 
@@ -70,9 +70,9 @@ const Premium = () => {
               <li>Blue tick on your profile</li>
               <li>Valid for 6 months</li>
             </ul>
-            <div className='card-actions justify-center'>
+            {/* <div className='card-actions justify-center'>
               <button onClick={() => handleBuyClick("gold")} className='btn btn-primary'>Buy Gold</button>
-            </div>
+            </div> */}
           </div>
         </div>
 
