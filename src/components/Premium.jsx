@@ -1,15 +1,41 @@
 import React from 'react'
+import axios from 'axios'
+import { useSelector } from 'react-redux'
 import { BASE_URL } from '../utils/constants'
 
 const Premium = () => {
+  const user = useSelector((store) => store.user)
+
   const handleBuyClick = async (type) => {
     const order = await axios.post(BASE_URL + "/payment/create", {
       membershipType: type,
     },
       { withCredentials: true })
-  }
 
-  //it should opn razorpay dialog box
+    // order details come back from our backend (saved payment + keyId)
+    const { keyId, amount, currency, notes, orderId } = order.data
+
+    // razorpay checkout options: https://razorpay.com/docs/payments/payment-gateway/web-integration/standard/build-integration/
+    const options = {
+      key: keyId, // public key id (never the secret)
+      amount, // in paise
+      currency,
+      name: "Dev Tinder",
+      description: "Connect to other developers",
+      order_id: orderId, // id of the order created by the backend
+      prefill: {
+        name: user?.firstName + " " + user?.lastName,
+        email: user?.emailId,
+      },
+      theme: {
+        color: "#F37254",
+      },
+    }
+
+    //it should open razorpay dialog box
+    const rzp = new window.Razorpay(options)
+    rzp.open()
+  }
 
   return (
     <div className='flex flex-col items-center my-10'>
