@@ -30,7 +30,7 @@ const Chat = () => {
         return () => {
             socket.disconnect()
         }
-    }, [user, targetUserId])
+    }, [user, targetUserId])// this means whenever these two params changes
 
     const sendMessage = () => {
         if (!newMessage.trim()) return
