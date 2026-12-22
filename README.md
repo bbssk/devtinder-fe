@@ -63,6 +63,31 @@ If you are developing a production application, we recommend using TypeScript wi
 - modify baseurl in frontend to /api
 
 
+# nginx 404 error issue
+- problem: opening http://<domain>/ works, but refreshing (or opening directly) a page like /profile, /connections, /premium or /chat/<id> shows nginx "404 Not Found"
+- why: this is a single page app (react-router), only / (index.html) really exists as a file in /var/www/html
+  - /profile is handled by react-router in the browser, but on refresh the request goes to nginx first, nginx looks for the file /var/www/html/profile, does not find it and returns 404
+- fix: tell nginx to send index.html for every path that is not a real file, so react-router can handle it
+  - sudo nano /etc/nginx/sites-available/default
+  - inside the server block add / change:
+```
+location / {
+    try_files $uri $uri/ /index.html;
+}
+```
+  - test the config: sudo nginx -t
+  - restart: sudo systemctl restart nginx
+- if restart fails with "Job for nginx.service failed because the control process exited with error code" the config file has an error (nginx is down until it is fixed)
+  - sudo nginx -t  --> shows the file and line number of the error (missing ; or }, duplicate location /, etc.)
+  - sudo journalctl -xeu nginx.service  --> shows more details from the nginx logs
+  - fix the line with sudo nano /etc/nginx/sites-available/default, run sudo nginx -t again until it says syntax is ok, then restart nginx
+- do NOT put this inside location /api/ (api calls must still go to node)
+- other 404 causes to check
+  - /api/... gives 404: proxy_pass needs the trailing slash so /api is removed before node gets it: location /api/ { proxy_pass http://127.0.0.1:3000/; }  (node routes are /login, not /api/login)
+  - everything gives 404: build files not copied, run npm run build and scp -r dist/* /var/www/html again, and check root /var/www/html; is set in the server block
+  - old page after deploy: hard refresh (ctrl + shift + r) because the browser caches the old index.html
+
+
 # custom domain  name
 
 - purchase domain name from godaddy
