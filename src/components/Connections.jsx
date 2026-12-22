@@ -52,9 +52,7 @@ const Connections = () => {
                                 <p className='text-sm opacity-70'>{connection.age + ', ' + connection.gender}</p>
                             )}                        </div>
                         {/* ml-auto pushes the button to the right end of the row */}
-                        <Link to={"/chat/"+_id}>
-                        <button className='btn btn-primary btn-sm ml-auto'>Chat</button>
-                        </Link>
+                        <Link to={"/chat/" + connection._id} className='btn btn-primary btn-sm ml-auto'>Chat</Link>
                         </div>
                 ))}
             </div>
