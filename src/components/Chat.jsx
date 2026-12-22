@@ -1,6 +1,7 @@
-import React, { useState } from 'react'
+import React, { useEffect, useState } from 'react'
 import { useParams } from 'react-router-dom'
 import { useSelector } from 'react-redux'
+import { createSocketConnection } from '../utils/socket'
 
 const Chat = () => {
     // name must match the route param in App.jsx: /chat/:targetUserId
@@ -16,6 +17,20 @@ const Chat = () => {
         { id: 1, from: "them", text: "Hi, nice to connect!" },
     ])
     const [newMessage, setNewMessage] = useState("")
+
+    // runs when the page opens (and again if user / targetUserId change)
+    useEffect(() => {
+        if (!user) return // wait until the logged in user is loaded
+
+        // connect to the socket server and join the chat room with this connection
+        const socket = createSocketConnection()
+        socket.emit("joinChat", { userId: user._id, targetUserId })
+
+        // cleanup: runs when leaving the page, closes the connection
+        return () => {
+            socket.disconnect()
+        }
+    }, [user, targetUserId])
 
     const sendMessage = () => {
         if (!newMessage.trim()) return
