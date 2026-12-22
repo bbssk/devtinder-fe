@@ -1,7 +1,9 @@
 
 import io from "socket.io-client";
-import { BASE_URL } from "./constants";
 
 export const createSocketConnection=()=>{
-    return io(BASE_URL)
+    // io("/api") would mean a NAMESPACE called /api, not a url prefix.
+    // Connect to the same origin and only change the path: /api/socket.io
+    // (vite proxy locally / nginx on the server remove /api and forward to node)
+    return io("/", { path: "/api/socket.io" })
 }
