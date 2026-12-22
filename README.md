@@ -72,5 +72,8 @@ If you are developing a production application, we recommend using TypeScript wi
 - DNS record: type A bbssk.in to -->> IP
 -- enable felxible option in SSL certifiacte to work with https
 
+# web socket
+-  npm i socket.io-client to handle sockets
+
 
 
