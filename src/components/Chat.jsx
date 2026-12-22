@@ -1,7 +1,9 @@
 import React, { useEffect, useState } from 'react'
 import { useParams } from 'react-router-dom'
 import { useSelector } from 'react-redux'
+import axios from 'axios'
 import { createSocketConnection } from '../utils/socket'
+import { BASE_URL } from '../utils/constants'
 
 const Chat = () => {
     // name must match the route param in App.jsx: /chat/:targetUserId
@@ -12,9 +14,34 @@ const Chat = () => {
     // find the person we are chatting with (connections is empty after a page refresh)
     const targetUser = connections?.find((connection) => connection._id === targetUserId)
 
-    // messages live only in this component for now (not saved anywhere)
     const [messages, setMessages] = useState([])
     const [newMessage, setNewMessage] = useState("")
+
+    // load the saved messages from the backend (GET /chat/:targetUserId)
+    const fetchChatMessages = async () => {
+        try {
+            const chat = await axios.get(BASE_URL + "/chat/" + targetUserId, {
+                withCredentials: true
+            })
+            // convert saved messages to the shape the screen uses
+            const chatMessages = chat.data.messages.map((message) => ({
+                id: message._id,
+                from: message.senderId._id === user._id ? "me" : "them",
+                firstName: message.senderId.firstName,
+                lastName: message.senderId.lastName,
+                text: message.text,
+            }))
+            setMessages(chatMessages)
+        } catch (error) {
+            console.log(error)
+        }
+    }
+
+    // runs when the page opens, user is needed to know which messages are mine
+    useEffect(() => {
+        if (!user) return
+        fetchChatMessages()
+    }, [user, targetUserId])
 
     // runs when the page opens (and again if user / targetUserId change)
     useEffect(() => {
@@ -25,9 +52,9 @@ const Chat = () => {
         socket.emit("joinChat", { userId: user._id, targetUserId })
 
         // message sent by the other person (the room also sends our own message back, we already show it)
-        socket.on("messageReceived", ({ userId, firstName, text }) => {
+        socket.on("messageReceived", ({ userId, firstName, lastName, text }) => {
             if (userId === user._id) return
-            setMessages((messages) => [...messages, { id: Date.now(), from: "them", firstName, text }])
+            setMessages((messages) => [...messages, { id: Date.now(), from: "them", firstName, lastName, text }])
         })
 
         // cleanup: runs when leaving the page, closes the connection
@@ -43,6 +70,7 @@ const Chat = () => {
         const socket = createSocketConnection()
         socket.emit("sendMessage", {
             firstName: user.firstName,
+            lastName: user.lastName,
             userId: user._id,
             targetUserId,
             text: newMessage,
@@ -65,9 +93,10 @@ const Chat = () => {
                         className={'chat ' + (message.from === "me" ? 'chat-end' : 'chat-start')}
                     >
                         <div className='chat-header'>
+                            {/* first + last name, lastName is optional so skip it when missing */}
                             {message.from === "me"
-                                ? user?.firstName
-                                : message.firstName || targetUser?.firstName}
+                                ? [user?.firstName, user?.lastName].filter(Boolean).join(" ")
+                                : [message.firstName || targetUser?.firstName, message.lastName || targetUser?.lastName].filter(Boolean).join(" ")}
                         </div>
                         <div className='chat-bubble'>{message.text}</div>
                     </div>
