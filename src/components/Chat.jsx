@@ -12,10 +12,8 @@ const Chat = () => {
     // find the person we are chatting with (connections is empty after a page refresh)
     const targetUser = connections?.find((connection) => connection._id === targetUserId)
 
-    // messages live only in this component for now (no backend / socket yet)
-    const [messages, setMessages] = useState([
-        { id: 1, from: "them", text: "Hi, nice to connect!" },
-    ])
+    // messages live only in this component for now (not saved anywhere)
+    const [messages, setMessages] = useState([])
     const [newMessage, setNewMessage] = useState("")
 
     // runs when the page opens (and again if user / targetUserId change)
@@ -25,6 +23,12 @@ const Chat = () => {
         // connect to the socket server and join the chat room with this connection
         const socket = createSocketConnection()
         socket.emit("joinChat", { userId: user._id, targetUserId })
+
+        // message sent by the other person (the room also sends our own message back, we already show it)
+        socket.on("messageReceived", ({ userId, firstName, text }) => {
+            if (userId === user._id) return
+            setMessages((messages) => [...messages, { id: Date.now(), from: "them", firstName, text }])
+        })
 
         // cleanup: runs when leaving the page, closes the connection
         return () => {
@@ -63,7 +67,7 @@ const Chat = () => {
                         <div className='chat-header'>
                             {message.from === "me"
                                 ? user?.firstName
-                                : targetUser?.firstName}
+                                : message.firstName || targetUser?.firstName}
                         </div>
                         <div className='chat-bubble'>{message.text}</div>
                     </div>
