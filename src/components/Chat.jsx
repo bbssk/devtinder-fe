@@ -35,6 +35,14 @@ const Chat = () => {
     const sendMessage = () => {
         if (!newMessage.trim()) return
         setMessages([...messages, { id: Date.now(), from: "me", text: newMessage }])
+        // create a socket connection here and send the message to the server
+        const socket = createSocketConnection()
+        socket.emit("sendMessage", {
+            firstName: user.firstName,
+            userId: user._id,
+            targetUserId,
+            text: newMessage,
+        })
         setNewMessage("")
     }
 
