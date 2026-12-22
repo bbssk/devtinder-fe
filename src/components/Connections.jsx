@@ -3,6 +3,7 @@ import { BASE_URL } from '../utils/constants'
 import axios from 'axios'
 import { useDispatch, useSelector } from 'react-redux'
 import { addConnections } from '../utils/connectionSlice'
+import { Link } from 'react-router-dom'
 
 const Connections = () => {
 
@@ -50,7 +51,11 @@ const Connections = () => {
                             {connection.age && connection.gender && (
                                 <p className='text-sm opacity-70'>{connection.age + ', ' + connection.gender}</p>
                             )}                        </div>
-                    </div>
+                        {/* ml-auto pushes the button to the right end of the row */}
+                        <Link to={"/chat/"+_id}>
+                        <button className='btn btn-primary btn-sm ml-auto'>Chat</button>
+                        </Link>
+                        </div>
                 ))}
             </div>
         </div>
